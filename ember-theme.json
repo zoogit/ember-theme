@@ -1,0 +1,33 @@
+{
+  "name": "Ember",
+  "is_dark": true,
+  "colors": {
+    "accent-color": "#7A9E7E",
+    "primary-color": "#7A9E7E",
+    "warning-color": "#C4956A",
+    "sidebar-color": "#1A0F0A",
+    "roomlist-background-color": "#2C1810",
+    "roomlist-text-color": "#8B5E3C",
+    "roomlist-text-secondary-color": "#6B4226",
+    "roomlist-highlights-color": "#4E301E",
+    "roomlist-separator-color": "#3D2416",
+    "timeline-background-color": "#3D2416",
+    "timeline-text-color": "#E8D9C8",
+    "timeline-highlights-color": "#4E301E",
+    "reaction-row-button-selected-bg-color": "#2C1810",
+    "username-colors": [
+      "#C4956A",
+      "#A8C4AA",
+      "#E8D9C8",
+      "#7A9E7E",
+      "#8B5E3C",
+      "#FAF3EC",
+      "#C4956A",
+      "#5C8060"
+    ]
+  },
+  "fonts": {
+    "fontFamily": "\"DM Mono\", \"Fira Code\", monospace",
+    "monoFontFamily": "\"DM Mono\", monospace"
+  }
+}

@@ -1,0 +1,532 @@
+/* =============================================================================
+   EMBER — Element Web CSS Override
+   Version: 1.0
+   Target: Element Web v1.11.x stable
+   Delivery: Stylus browser extension (interim) / config.json (self-hosted)
+
+   Sections:
+   1.  Font Loading
+   2.  Panel Gradients
+   3.  Room Tile Restyling
+   4.  Chat Timeline
+   5.  Message Input Bar
+   6.  Media & Link Previews
+   7.  Glow & Animation Keyframes
+   8.  Miscellaneous Cleanup & Scrollbars
+============================================================================= */
+
+
+/* =============================================================================
+   1. FONT LOADING
+   Import DM Mono, DM Sans, Playfair Display from Google Fonts.
+   Self-host in Element Web build for performance + privacy when possible.
+============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Playfair+Display:wght@400;600;700&display=swap');
+
+/* --- Font Application --- */
+
+/* DM Mono: room list labels, usernames, timestamps */
+.mx_RoomTile_name,
+.mx_RoomSublist_headerText,
+.mx_SpaceButton_name,
+.mx_EventTile_senderDetails,
+.mx_EventTile_sender,
+.mx_MessageTimestamp,
+.mx_UnreadNotificationBadge,
+.mx_RoomHeader_name,
+.mx_UserMenu_userDisplayName,
+.mx_EntityTile_name,
+.mx_RoomDirectoryButton {
+  font-family: "DM Mono", "Fira Code", ui-monospace, monospace !important;
+  letter-spacing: 0.02em;
+}
+
+/* DM Sans: all message body content */
+.mx_EventTile_body,
+.mx_EventTile_content,
+.mx_MTextBody,
+.mx_ReplyChain_body,
+.mx_EventTile .mx_EventTile_line {
+  font-family: "DM Sans", system-ui, sans-serif !important;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Playfair Display: room header name at top of chat view */
+.mx_RoomHeader_name {
+  font-family: "Playfair Display", Georgia, serif !important;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* UI label sizing */
+.mx_RoomTile_name,
+.mx_RoomSublist_headerText {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Sender name weight */
+.mx_EventTile_sender {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Unread room name: bold, Cream */
+.mx_RoomTile.mx_RoomTile_hasUnreadMessages .mx_RoomTile_name {
+  font-weight: 600;
+  color: #FAF3EC !important;
+}
+
+
+/* =============================================================================
+   2. PANEL GRADIENTS
+   No flat backgrounds. Depth via subtle gradient layering.
+============================================================================= */
+
+/* --- Sidebar (Spaces / Account bar) --- */
+.mx_LeftPanel_outerWrapper,
+.mx_SpacePanel,
+.mx_UserMenu {
+  background: radial-gradient(ellipse at 50% 0%, #2C1810 0%, #1A0F0A 70%) !important;
+}
+
+/* --- Room List Panel --- */
+.mx_LeftPanel,
+.mx_RoomList,
+.mx_LeftPanel_actualRoomListContainer {
+  background: linear-gradient(180deg, #2C1810 0%, #3D2416 100%) !important;
+}
+
+/* --- Chat Timeline --- */
+.mx_RoomView_body,
+.mx_ScrollPanel,
+.mx_RoomView_timeline {
+  background: linear-gradient(180deg, #3D2416 0%, #2C1810 100%) !important;
+}
+
+/* --- Message Input Area --- */
+.mx_MessageComposer,
+.mx_MessageComposer_wrapper {
+  background: #4E301E !important;
+  border-top: 1px solid rgba(200, 160, 120, 0.15) !important;
+}
+
+
+/* =============================================================================
+   3. ROOM TILE RESTYLING
+============================================================================= */
+
+/* Base room tile */
+.mx_RoomTile {
+  border-radius: 8px !important;
+  margin: 2px 4px !important;
+  padding: 4px 8px !important;
+  transition: background 150ms ease, box-shadow 150ms ease !important;
+  position: relative;
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Hover state */
+.mx_RoomTile:hover {
+  background: rgba(78, 48, 30, 0.6) !important;
+}
+
+/* Active / selected room */
+.mx_RoomTile_selected,
+.mx_RoomTile.mx_RoomTile_selected {
+  background: #4E301E !important;
+  box-shadow: inset 2px 0 8px rgba(122, 158, 122, 0.3) !important;
+}
+
+/* Active room: left-border indicator pill via ::before */
+.mx_RoomTile_selected::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 0;
+  background: #7A9E7E;
+  border-radius: 0 2px 2px 0;
+  animation: ember-indicator-in 200ms ease forwards;
+}
+
+@keyframes ember-indicator-in {
+  from { height: 0; }
+  to   { height: 24px; }
+}
+
+/* Read rooms: Caramel text */
+.mx_RoomTile_name {
+  color: #8B5E3C !important;
+  font-weight: 400;
+}
+
+/* Section headers (e.g. INFO, GENERAL) */
+.mx_RoomSublist_headerText {
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+  color: #6B4226 !important;
+  font-weight: 500;
+}
+
+/* Collapse chevron: sage green */
+.mx_RoomSublist_collapseBtn,
+.mx_RoomSublist_auxButton {
+  color: #7A9E7E !important;
+}
+
+/* Unread notification badge: sage green pill */
+.mx_NotificationBadge,
+.mx_UnreadNotificationBadge {
+  background: #7A9E7E !important;
+  border-radius: 999px !important;
+  font-family: "DM Mono", monospace !important;
+  font-size: 11px !important;
+  color: #1A0F0A !important;
+  font-weight: 600;
+  box-shadow: 0 0 6px rgba(122, 158, 122, 0.5) !important;
+  animation: ember-unread-pulse 3s ease-in-out infinite;
+}
+
+/* Space icons: pill-shaped, 40px */
+.mx_SpaceButton .mx_SpaceButton_home,
+.mx_SpaceButton_icon {
+  border-radius: 8px !important;
+  width: 40px !important;
+  height: 40px !important;
+  transition: box-shadow 200ms ease !important;
+}
+
+/* Active space: amber glow */
+.mx_SpaceButton_active .mx_SpaceButton_icon,
+.mx_SpaceButton.mx_SpaceButton_active {
+  box-shadow: 0 0 14px rgba(196, 149, 106, 0.3) !important;
+}
+
+/* Space hover: sage glow */
+.mx_SpaceButton:hover .mx_SpaceButton_icon {
+  box-shadow: 0 0 12px rgba(122, 158, 122, 0.25) !important;
+}
+
+/* Remove default blue selection color */
+.mx_RoomTile_selected .mx_RoomTile_name,
+.mx_RoomTile_selected {
+  color: inherit !important;
+}
+
+
+/* =============================================================================
+   4. CHAT TIMELINE
+============================================================================= */
+
+/* No hard bubble borders on messages — hover only */
+.mx_EventTile:hover .mx_EventTile_line {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-radius: 4px;
+}
+
+/* Message text color */
+.mx_EventTile_body,
+.mx_MTextBody {
+  color: #E8D9C8 !important;
+}
+
+/* Timestamps: hidden by default, visible on hover */
+.mx_MessageTimestamp {
+  font-size: 11px !important;
+  color: #6B4226 !important;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.mx_EventTile:hover .mx_MessageTimestamp {
+  opacity: 1;
+}
+
+/* Reaction pills */
+.mx_ReactionsRow_item {
+  border-radius: 20px !important;
+  background: #2C1810 !important;
+  border: 1px solid #4E301E !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+/* Own reaction highlight */
+.mx_ReactionsRow_item.mx_ReactionsRow_item_reacted {
+  border-color: #7A9E7E !important;
+  color: #7A9E7E !important;
+}
+
+/* Mention highlight */
+.mx_EventTile.mx_EventTile_highlight .mx_EventTile_line,
+.mx_EventTile_highlight {
+  background: rgba(168, 196, 170, 0.15) !important;
+  border-left: 2px solid #A8C4AA !important;
+  animation: ember-mention 2s ease infinite !important;
+}
+
+
+/* =============================================================================
+   5. MESSAGE INPUT BAR
+============================================================================= */
+
+/* Input field container */
+.mx_BasicMessageComposer_input,
+.mx_SendMessageComposer,
+.mx_MessageComposer_input {
+  background: #2C1810 !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(139, 94, 60, 0.3) !important;
+  color: #E8D9C8 !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 15px !important;
+  transition: border-color 200ms ease, box-shadow 200ms ease !important;
+}
+
+/* Input focus */
+.mx_BasicMessageComposer_input:focus,
+.mx_SendMessageComposer:focus-within,
+.mx_MessageComposer_input:focus-within {
+  border-color: #7A9E7E !important;
+  box-shadow: 0 0 0 3px rgba(122, 158, 122, 0.15) !important;
+  outline: none !important;
+}
+
+/* Placeholder text */
+.mx_BasicMessageComposer_input:empty::before {
+  color: #6B4226 !important;
+  font-style: italic;
+}
+
+/* Send button */
+.mx_MessageComposer_sendMessage {
+  background: #7A9E7E !important;
+  border-radius: 8px !important;
+  color: #1A0F0A !important;
+  transition: box-shadow 200ms ease, background 150ms ease !important;
+}
+
+.mx_MessageComposer_sendMessage:hover {
+  background: #5C8060 !important;
+  box-shadow: 0 0 12px rgba(122, 158, 122, 0.35) !important;
+}
+
+/* Attachment / emoji / toolbar buttons */
+.mx_MessageComposer_button {
+  color: #8B5E3C !important;
+  transition: color 150ms ease !important;
+}
+
+.mx_MessageComposer_button:hover {
+  color: #7A9E7E !important;
+}
+
+/* Replace default blue focus ring globally with sage glow */
+*:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(122, 158, 122, 0.35) !important;
+}
+
+
+/* =============================================================================
+   6. MEDIA & LINK PREVIEWS
+   Priority layout feature — immersive, not cramped.
+============================================================================= */
+
+/* Image previews */
+.mx_MImageBody img,
+.mx_MImageBody .mx_MImageBody_thumbnail {
+  max-width: 600px !important;
+  max-height: 400px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(26, 15, 10, 0.6) !important;
+}
+
+/* Link preview card */
+.mx_LinkPreviewWidget,
+.mx_LinkPreviewWidget_inner {
+  border-radius: 12px !important;
+  background: #2C1810 !important;
+  border-left: 3px solid #7A9E7E !important;
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+  padding: 10px 12px !important;
+}
+
+/* Link preview thumbnail */
+.mx_LinkPreviewWidget_image {
+  width: 120px !important;
+  height: 80px !important;
+  border-radius: 8px !important;
+  object-fit: cover !important;
+  float: right;
+  margin-left: 12px;
+}
+
+/* Link preview title */
+.mx_LinkPreviewWidget_title,
+.mx_LinkPreviewWidget_title a {
+  font-family: "DM Mono", monospace !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #FAF3EC !important;
+}
+
+/* Link preview description */
+.mx_LinkPreviewWidget_description {
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 13px !important;
+  color: #8B5E3C !important;
+}
+
+/* Link preview domain */
+.mx_LinkPreviewWidget_site,
+.mx_LinkPreviewWidget_siteName {
+  font-family: "DM Mono", monospace !important;
+  font-size: 11px !important;
+  color: #7A9E7E !important;
+}
+
+/* Video embeds */
+.mx_MVideoBody video,
+.mx_MVideoBody .mx_MVideoBody_container {
+  border-radius: 12px !important;
+  aspect-ratio: 16 / 9;
+  max-width: 600px !important;
+}
+
+/* GIF badge */
+.mx_MImageBody .mx_MImageBody_gifLabel,
+.mx_MImageBody_gifBadge {
+  background: #1A0F0A !important;
+  color: #7A9E7E !important;
+  font-family: "DM Mono", monospace !important;
+  font-size: 10px !important;
+  border-radius: 999px !important;
+  padding: 2px 6px !important;
+}
+
+
+/* =============================================================================
+   7. GLOW & ANIMATION KEYFRAMES
+============================================================================= */
+
+/* Unread badge pulse (3s cycle, subtle opacity) */
+@keyframes ember-unread-pulse {
+  0%   { opacity: 0.5; box-shadow: 0 0 6px rgba(122, 158, 122, 0.5); }
+  50%  { opacity: 1.0; box-shadow: 0 0 10px rgba(122, 158, 122, 0.8); }
+  100% { opacity: 0.5; box-shadow: 0 0 6px rgba(122, 158, 122, 0.5); }
+}
+
+/* Mention highlight pulse (2s cycle) */
+@keyframes ember-mention {
+  0%   { background: rgba(168, 196, 170, 0.08); }
+  50%  { background: rgba(168, 196, 170, 0.18); }
+  100% { background: rgba(168, 196, 170, 0.08); }
+}
+
+/* Button hover glow applied via .mx_MessageComposer_sendMessage:hover above */
+
+/* Input focus glow applied via focus-within selectors above */
+
+/* All hover transitions: fast and responsive */
+.mx_RoomTile,
+.mx_SpaceButton,
+.mx_MessageComposer_button,
+.mx_ReactionsRow_item,
+.mx_MessageTimestamp {
+  transition: all 150ms ease !important;
+}
+
+/* Glow transitions: slightly slower */
+.mx_NotificationBadge,
+.mx_SpaceButton_icon,
+.mx_MessageComposer_sendMessage,
+.mx_BasicMessageComposer_input {
+  transition: box-shadow 200ms ease, background 150ms ease, border-color 200ms ease !important;
+}
+
+
+/* =============================================================================
+   8. MISCELLANEOUS CLEANUP & SCROLLBARS
+============================================================================= */
+
+/* Hide Explore Rooms button — this is a private space */
+.mx_ExploreRoomsButton,
+[data-test-id="explore-rooms-button"],
+.mx_LeftPanel_exploreButton {
+  display: none !important;
+}
+
+/* Hide Room Directory link */
+.mx_RoomDirectory,
+[aria-label="Room directory"] {
+  display: none !important;
+}
+
+/* Tighter room header / top bar */
+.mx_RoomHeader {
+  padding: 8px 16px !important;
+  min-height: 48px !important;
+}
+
+/* No hard dividers between panels — use gradient depth only */
+.mx_LeftPanel,
+.mx_SpacePanel,
+.mx_RoomView {
+  border-right: none !important;
+  border-left: none !important;
+}
+
+/* Panel inset shadow instead of border */
+.mx_LeftPanel {
+  box-shadow: inset -1px 0 0 rgba(78, 48, 30, 0.4) !important;
+}
+
+.mx_SpacePanel {
+  box-shadow: inset -1px 0 0 rgba(44, 24, 16, 0.6) !important;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4E301E;
+  border-radius: 2px;
+  transition: background 150ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6B4226;
+}
+
+/* Remove default blue/purple focus rings everywhere */
+button:focus,
+a:focus,
+input:focus,
+select:focus,
+textarea:focus,
+[tabindex]:focus {
+  outline: none !important;
+}
+
+/* Headings / display text */
+h1, h2, h3,
+.mx_RoomView_statusAreaBox_line {
+  font-family: "Playfair Display", Georgia, serif !important;
+}
